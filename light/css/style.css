@@ -75,7 +75,7 @@ a, a:hover {
 }
 
 .unslate_co--footer {
-  position: fixed !important;
+  position: relative !important;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.1);
   color: #fff;
@@ -2135,4 +2135,51 @@ span.error {
 
 .gsap-reveal-img .reveal-wrap .reveal-content .portfolio-item-content h3 {
   margin-bottom: 10px;
+}
+/* ===============================
+   FORCE MOBILE FOOTER CLICK FIX
+   (FINAL SOLUTION)
+================================ */
+
+@media (max-width: 768px) {
+
+  /* Kill ALL invisible overlays */
+  body::before,
+  body::after,
+  .site-wrap::before,
+  .site-wrap::after,
+  .unslate_co--site-wrap::before,
+  .unslate_co--site-wrap::after {
+    pointer-events: none !important;
+  }
+
+  /* Remove fixed stacking contexts */
+  body,
+  .site-wrap,
+  .unslate_co--site-wrap {
+    position: relative !important;
+  }
+
+  /* Force footer to top layer */
+  .unslate_co--footer {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Force social links clickable */
+  .footer-site-social,
+  .footer-site-social li,
+  .footer-site-social a {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+}
+.unslate_co--footer {
+  position: fixed;
+}
+.footer-site-social li a {
+  display: block;
+  padding: 14px 0;
 }

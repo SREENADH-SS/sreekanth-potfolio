@@ -639,13 +639,15 @@
               
               <div class="footer-site-logo"><a href="#">SREEKANTH<span>.</span></a></div>
 
-              <ul class="footer-site-social">
-                <li><a href="https://www.facebook.com/sreekanth.hs.3">Facebook</a></li>
+              <div class="column lg-4 md-5 tab-6 stack-on-550 contact-block">
+                        <ul class="contact-social">
+                                            <li><a href="https://www.facebook.com/sreekanth.hs.3">Facebook</a></li>
                 <li><a href="https://x.com/SREEKAN15175270">Twitter</a></li>
                 <li><a href="https://www.instagram.com/sreekan.th_?igsh=MXBsdGV3czk5bmhreg==">Instagram</a></li>
                 <li><a href="https://www.linkedin.com/in/sree-kanth-0ba474375?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">Linkedin</a></li>
                 <li><a href="https://www.snapchat.com/add/hyarisuu?share_id=OsWZEaForqI&locale=en-US">Snapchat</a></li>
-              </ul>
+                        </ul>
+                    </div>
 
               
 
@@ -668,47 +670,6 @@
     <script src="js/main.js"></script>
   <!-- SweetAlert2 CDN -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<script>
-document.getElementById("contactForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  if (!name || !email || !message) {
-    Swal.fire({
-      icon: "warning",
-      title: "Missing Information",
-      text: "Please fill in all the fields before sending your message.",
-      confirmButtonColor: "#000",
-      background: "#111",
-      color: "#fff"
-    });
-    return;
-  }
-
-  const phoneNumber = "9562842203";
-
-  const text = encodeURIComponent(
-    `Hello,
-
-Name: ${name}
-Email: ${email}
-Message: ${message}`
-  );
-
-  const whatsappURL = `https://wa.me/${phoneNumber}?text=${text}`;
-  window.open(whatsappURL, "_blank");
-});
-</script>
-
-
-
-
-
-
 
   </body>
 </html>

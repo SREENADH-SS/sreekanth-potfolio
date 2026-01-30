@@ -53,7 +53,7 @@ a {
       margin-bottom: auto !important; } }
 
 .unslate_co--footer {
-  position: fixed !important;
+  position: relative !important;
   width: 100%;
   background-color: #191919;
   color: #fff;
@@ -1491,5 +1491,81 @@ span.error {
     border: 1px solid red;
     background: #000; }
 
+@media (max-width: 768px) {
 
-    
+  /* Kill ALL invisible overlays */
+  body::before,
+  body::after,
+  .site-wrap::before,
+  .site-wrap::after,
+  .unslate_co--site-wrap::before,
+  .unslate_co--site-wrap::after {
+    pointer-events: none !important;
+  }
+
+  /* Remove fixed stacking contexts */
+  body,
+  .site-wrap,
+  .unslate_co--site-wrap {
+    position: relative !important;
+  }
+
+  /* Force footer to top layer */
+  .unslate_co--footer {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Force social links clickable */
+  .footer-site-social,
+  .footer-site-social li,
+  .footer-site-social a {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+}
+
+    @media (max-width: 768px) {
+
+  /* Kill ALL invisible overlays */
+  body::before,
+  body::after,
+  .site-wrap::before,
+  .site-wrap::after,
+  .unslate_co--site-wrap::before,
+  .unslate_co--site-wrap::after {
+    pointer-events: none !important;
+  }
+
+  /* Remove fixed stacking contexts */
+  body,
+  .site-wrap,
+  .unslate_co--site-wrap {
+    position: relative !important;
+  }
+
+  /* Force footer to top layer */
+  .unslate_co--footer {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Force social links clickable */
+  .footer-site-social,
+  .footer-site-social li,
+  .footer-site-social a {
+    position: relative !important;
+    z-index: 99999 !important;
+    pointer-events: auto !important;
+  }
+}
+.unslate_co--footer {
+  position: fixed;
+}
+.footer-site-social li a {
+  display: block;
+  padding: 14px 0;
+}
